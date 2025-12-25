@@ -44,6 +44,13 @@ namespace DitzyExtensions.Collection {
 			source.ToImmutableList();
 #endif
 
+		public static ISet<T> AsSet<T>(this IEnumerable<T> source) =>
+#if N48_S2
+			new HashSet<T>(source);
+#else
+			source.ToImmutableHashSet();
+#endif
+
 		public static IList<T> AsMutableList<T>(this IEnumerable<T> source) =>
 			source.ToList();
 
@@ -217,6 +224,14 @@ namespace DitzyExtensions.Collection {
 			return list.AsList();
 		}
 
+		public static IList<T> Clone<T>(this IList<T> source) =>
+			source.IsReadOnly ? source.AsList() : source.AsMutableList();
+
+		public static ISet<T> Clone<T>(this ISet<T> source) =>
+			source.IsReadOnly ? source.AsSet() : source.AsMutableSet();
+
+		#region combinatorics
+
 		public static IEnumerable<IList<T>> Choose<T>(this IEnumerable<T> source, int numElementsToChoose) {
 			var ls = source.AsList();
 			var n = ls.Count;
@@ -271,10 +286,18 @@ namespace DitzyExtensions.Collection {
 			return copy;
 		}
 
+		#endregion
+
 		public static string AsString<T>(this IEnumerable<T> source) =>
+			source.AsString(element => element?.ToString() ?? "null");
+
+		public static string AsString<T>(
+			this IEnumerable<T> source,
+			Func<T, string> transform
+		) =>
 			new StringBuilder()
 				.Append('[')
-				.Append(source.Select(element => element?.ToString() ?? "null").Join(", "))
+				.Append(source.Join(", ", transform))
 				.Append(']')
 				.ToString();
 	}
