@@ -28,9 +28,9 @@ namespace DitzyExtensions.Collection {
 
 		public int CountKeys => _contents.Count;
 
-		public ICollection<K> Keys => _contents.Keys;
+		public IList<K> Keys => _contents.Keys.AsList();
 
-		public ICollection<V> Values => _contents.Values.Flatten().AsList();
+		public IList<V> Values => _contents.Values.Flatten().AsList();
 
 		public MultiDict() { }
 
@@ -42,7 +42,7 @@ namespace DitzyExtensions.Collection {
 			contents.ForEach(entry => AddRange(entry.Item1, entry.Item2));
 		}
 
-		public ICollection<V> this[K key] {
+		public IList<V> this[K key] {
 #if NET6_0_OR_GREATER
 			get => TryGetValues(key, out var values) ? values! : Array.Empty<V>();
 #else
@@ -54,10 +54,15 @@ namespace DitzyExtensions.Collection {
 			}
 		}
 
+		public IDictionary<K, IList<V>> Unwrap() => UnwrapEnumerable().AsMutableDict();
+
+		public IEnumerable<(K key, IList<V> value)> UnwrapEnumerable() =>
+			_contents.AsPairs();
+
 #if NET6_0_OR_GREATER
-		public bool TryGetValues(K key, out ICollection<V>? values) {
+		public bool TryGetValues(K key, out IList<V>? values) {
 #else
-		public bool TryGetValues(K key, out ICollection<V> values) {
+		public bool TryGetValues(K key, out IList<V> values) {
 #endif
 			var result = _contents.TryGetValue(key, out var rawValues);
 			values = rawValues;

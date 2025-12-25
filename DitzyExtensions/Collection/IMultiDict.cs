@@ -8,8 +8,6 @@
  https://opensource.org/licenses/MIT.
  */
 
-using System;
-using System.Collections;
 using System.Collections.Generic;
 
 namespace DitzyExtensions.Collection {
@@ -18,21 +16,25 @@ namespace DitzyExtensions.Collection {
 #else
 	public interface IMultiDict<K, V> : IEnumerable<(K Key, V Value)> {
 #endif
-		
+
 		int Count { get; }
-		
+
 		int CountKeys { get; }
 
-		ICollection<K> Keys { get; }
-		
-		ICollection<V> Values { get; }
-		
-		ICollection<V> this[K key] { get; set; }
+		IList<K> Keys { get; }
+
+		IList<V> Values { get; }
+
+		IList<V> this[K key] { get; set; }
+
+		IDictionary<K, IList<V>> Unwrap();
+
+		IEnumerable<(K key, IList<V> value)> UnwrapEnumerable();
 
 #if NET6_0_OR_GREATER
-		bool TryGetValues(K key, out ICollection<V>? values);
+		bool TryGetValues(K key, out IList<V>? values);
 #else
-		bool TryGetValues(K key, out ICollection<V> values);
+		bool TryGetValues(K key, out IList<V> values);
 #endif
 
 		void Clear();

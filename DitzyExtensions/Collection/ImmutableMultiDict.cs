@@ -28,9 +28,9 @@ namespace DitzyExtensions.Collection {
 
 		public int CountKeys => _contents.Count;
 
-		public ICollection<K> Keys => _contents.Keys;
+		public IList<K> Keys => _contents.Keys.AsList();
 
-		public ICollection<V> Values => _contents.Values.Flatten().AsList();
+		public IList<V> Values => _contents.Values.Flatten().AsList();
 
 		public ImmutableMultiDict(IEnumerable<(K, V)> contents) : this(new MultiDict<K, V>(contents)) { }
 
@@ -41,7 +41,7 @@ namespace DitzyExtensions.Collection {
 			Count = contents.Count;
 		}
 
-		public ICollection<V> this[K key] {
+		public IList<V> this[K key] {
 #if NET6_0_OR_GREATER
 			get => TryGetValues(key, out var values) ? values! : Array.Empty<V>();
 #else
@@ -50,13 +50,17 @@ namespace DitzyExtensions.Collection {
 			set { throw new NotSupportedException(NotSupportedExceptionMessage); }
 		}
 
+		public IDictionary<K, IList<V>> Unwrap() => _contents.AsDict();
+
+		public IEnumerable<(K key, IList<V> value)> UnwrapEnumerable() => _contents.AsPairs();
+
 #if NET6_0_OR_GREATER
-		public bool TryGetValues(K key, out ICollection<V>? values) {
+		public bool TryGetValues(K key, out IList<V>? values) {
 #else
-		public bool TryGetValues(K key, out ICollection<V> values) {
+		public bool TryGetValues(K key, out IList<V> values) {
 #endif
 			var result = _contents.TryGetValue(key, out var rawValues);
-			values = rawValues;
+			values = rawValues.AsList();
 			return result;
 		}
 
