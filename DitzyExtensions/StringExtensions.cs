@@ -8,6 +8,7 @@
  https://opensource.org/licenses/MIT.
  */
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using DitzyExtensions.Functional;
@@ -33,6 +34,20 @@ namespace DitzyExtensions {
 		public static string Join(this IEnumerable<char> source, string separator) =>
 #endif
 			string.Join(separator, source);
+
+#if NET6_0_OR_GREATER
+		public static string Join<T>(this IEnumerable<T> source, string? separator, Func<T, string> transform) =>
+#else
+		public static string Join<T>(this IEnumerable<T> source, string separator, Func<T, string> transform) =>
+#endif
+			string.Join(separator, source.Select(transform));
+
+#if NET6_0_OR_GREATER
+		public static string Join<T>(this IEnumerable<T> source, string? separator, Func<T, char> transform) =>
+#else
+		public static string Join<T>(this IEnumerable<T> source, string separator, Func<T, char> transform) =>
+#endif
+			string.Join(separator, source.Select(transform));
 
 		public static string Indent(this string str, int level, int indentSize = 4, string indentChar = " ") =>
 			indentChar

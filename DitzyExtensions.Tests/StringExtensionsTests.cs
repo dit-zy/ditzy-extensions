@@ -21,7 +21,6 @@ using FCU = DitzyExtensions.Testing.FsCheck.FsCheckUtils;
 namespace DitzyExtensions.Tests {
 	[TestSubject(typeof(StringExtensions))]
 	public class StringExtensionsTests {
-
 		[Property]
 		public Property Prop_AsLower() => FCU.ForAll(
 			Arbs.String(),
@@ -44,8 +43,23 @@ namespace DitzyExtensions.Tests {
 					expected.Append(ls[i]);
 					if (i != ls.Count - 1) expected.Append(sep);
 				}
-				
+
 				ls.Join(sep).Should().Be(expected.ToString());
+			}
+		);
+
+		[Property]
+		public Property Prop_Join_Transform() => FCU.ForAll(
+			Arbs.Int().ListOf(),
+			Arbs.String(),
+			(ls, sep) => {
+				var expected = new StringBuilder();
+				for (var i = 0; i < ls.Count; i++) {
+					expected.Append(ls[i] + 3);
+					if (i != ls.Count - 1) expected.Append(sep);
+				}
+
+				ls.Join(sep, x => (x + 3).ToString()).Should().Be(expected.ToString());
 			}
 		);
 
@@ -65,8 +79,26 @@ namespace DitzyExtensions.Tests {
 		public void Fixed_Join() {
 			Array.Empty<string>().Join(null).Should().Be("");
 			Array.Empty<string>().Join("|-").Should().Be("");
-			new[] {"one", "tWo", "OwO"}.Join(null).Should().Be("onetWoOwO");
-			new[] {"one", "tWo", "OwO"}.Join("|-").Should().Be("one|-tWo|-OwO");
+			new[] { "one", "tWo", "OwO" }.Join(null).Should().Be("onetWoOwO");
+			new[] { "one", "tWo", "OwO" }.Join("|-").Should().Be("one|-tWo|-OwO");
+		}
+
+		[Fact]
+		public void Fixed_Join_Transform() {
+			Array.Empty<int>().Join(null, x => x.ToString()).Should().Be("");
+			Array.Empty<float>().Join("|-", x => x.ToString()).Should().Be("");
+			new[] { 4, 5, 2 }.Join(null, x => (x + 1).ToString()).Should().Be("563");
+			new[] { TestEnum.S, TestEnum.P, TestEnum.R, TestEnum.Q }
+				.Join("|-", x => x.ToString())
+				.Should()
+				.Be("S|-P|-R|-Q");
+		}
+
+		private enum TestEnum {
+			P,
+			Q,
+			R,
+			S,
 		}
 	}
 }
