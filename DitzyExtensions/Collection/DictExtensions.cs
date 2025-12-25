@@ -169,7 +169,7 @@ namespace DitzyExtensions.Collection {
 
 		#endregion
 
-		#region loops
+		#region loop entries
 
 		public static IDictionary<K, V> ForEachEntry<K, V>(this IEnumerable<KeyValuePair<K, V>> source, Action<K, V> action)
 #if N48_S2
@@ -216,15 +216,79 @@ namespace DitzyExtensions.Collection {
 
 		public static IEnumerable<KeyValuePair<K, V>> WhereEntries<K, V>(
 			this IEnumerable<KeyValuePair<K, V>> source,
-			Func<K, V, bool> transform
+			Func<K, V, bool> predicate
 		) =>
-			source.Where(kv => transform(kv.Key, kv.Value));
+			source.Where(kv => predicate(kv.Key, kv.Value));
 
 		public static IEnumerable<KeyValuePair<K, V>> WhereEntries<K, V>(
 			this IEnumerable<KeyValuePair<K, V>> source,
-			Func<K, V, int, bool> transform
+			Func<K, V, int, bool> predicate
 		) =>
-			source.Where((kv, index) => transform(kv.Key, kv.Value, index));
+			source.Where((kv, index) => predicate(kv.Key, kv.Value, index));
+
+		#endregion
+
+		#region loop keys/values
+
+		public static IDictionary<K, V> ForEachKey<K, V>(
+			this IEnumerable<KeyValuePair<K, V>> source,
+			Action<K> keyAction
+#if N48_S2
+		) =>
+#else
+		) where K : notnull =>
+#endif
+			source.ForEachEntry((k, _) => keyAction(k));
+
+		public static IEnumerable<(L k, V v)> SelectKeys<K, V, L>(
+			this IEnumerable<KeyValuePair<K, V>> source,
+			Func<K, L> keyTransform
+#if N48_S2
+		) =>
+#else
+		) where K : notnull =>
+#endif
+			source.SelectEntries((k, v) => (keyTransform(k), v));
+
+		public static IEnumerable<KeyValuePair<K, V>> WhereKeys<K, V>(
+			this IEnumerable<KeyValuePair<K, V>> source,
+			Func<K, bool> keyPredicate
+#if N48_S2
+		) =>
+#else
+		) where K : notnull =>
+#endif
+			source.WhereEntries((k, _) => keyPredicate(k));
+
+		public static IDictionary<K, V> ForEachValue<K, V>(
+			this IEnumerable<KeyValuePair<K, V>> source,
+			Action<V> valueAction
+#if N48_S2
+		) =>
+#else
+		) where K : notnull =>
+#endif
+			source.ForEachEntry((_, v) => valueAction(v));
+
+		public static IEnumerable<(K k, U v)> SelectValues<K, V, U>(
+			this IEnumerable<KeyValuePair<K, V>> source,
+			Func<V, U> valueTransform
+#if N48_S2
+		) =>
+#else
+		) where K : notnull =>
+#endif
+			source.SelectEntries((k, v) => (k, valueTransform(v)));
+
+		public static IEnumerable<KeyValuePair<K, V>> WhereValues<K, V>(
+			this IEnumerable<KeyValuePair<K, V>> source,
+			Func<V, bool> valuePredicate
+#if N48_S2
+		) =>
+#else
+		) where K : notnull =>
+#endif
+			source.WhereEntries((_, v) => valuePredicate(v));
 
 		#endregion
 
