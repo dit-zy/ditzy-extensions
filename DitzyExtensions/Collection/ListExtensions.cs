@@ -1,4 +1,4 @@
-﻿/*
+/*
  SPDX-License-Identifier: MIT
 
  Copyright 2025 ditzy
@@ -58,6 +58,11 @@ namespace DitzyExtensions.Collection {
 
 		public static IList<T> AsSingletonList<T>(this T value) =>
 			new[] { value }.AsList();
+
+		public static IList<(int i, T value)> Enumerate<T>(this IEnumerable<T> source) =>
+			source
+				.Select((value, index) => (index, value))
+				.AsList();
 
 		/// <summary>
 		/// Returns whether the <b>source</b> collection is empty.
