@@ -1,4 +1,4 @@
-/*
+﻿/*
  SPDX-License-Identifier: MIT
 
  Copyright 2025 ditzy
@@ -37,11 +37,12 @@ namespace DitzyExtensions.Collection {
 				.Where(result => result.Item1)
 				.Select(result => result.Item2);
 
-		public static IList<T> AsList<T>(this IEnumerable<T> source) =>
 #if N48_S2
+		public static IList<T> AsList<T>(this IEnumerable<T> source) =>
 			source.ToList().AsReadOnly();
 #else
-			source.ToImmutableList();
+		public static IList<T> AsList<T>(this IEnumerable<T>? source) =>
+			(IList<T>?)source?.ToImmutableList() ?? Array.Empty<T>();
 #endif
 
 		public static ISet<T> AsSet<T>(this IEnumerable<T> source) =>
