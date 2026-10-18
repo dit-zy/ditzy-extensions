@@ -21,6 +21,14 @@ namespace DitzyExtensions {
 		public static string AsUpper(this string str) =>
 			str.ToUpperInvariant();
 
+		public static bool IsEmpty(this string str) => string.IsNullOrEmpty(str);
+
+		public static bool IsNotEmpty(this string str) => !str.IsEmpty();
+
+		public static bool IsBlank(this string str) => string.IsNullOrWhiteSpace(str);
+
+		public static bool IsNotBlank(this string str) => !str.IsEmpty();
+
 #if NET6_0_OR_GREATER
 		public static string Join(this IEnumerable<string> source, string? separator) =>
 #else
