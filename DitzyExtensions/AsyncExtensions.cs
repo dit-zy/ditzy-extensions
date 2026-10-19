@@ -16,59 +16,29 @@ using CSharpFunctionalExtensions;
 
 namespace DitzyExtensions {
 	public static class AsyncExtensions {
+		#region then
+
+		public static async Task<T> Then<T>(this Task<T> task, Action onSuccess) {
+			var value = await task;
+			onSuccess();
+			return value;
+		}
+
+		public static async Task<T> Then<T>(this Task<T> task, Action<T> onSuccess) {
+			var value = await task;
+			onSuccess(value);
+			return value;
+		}
+
 		public static async Task<U> Then<T, U>(this Task<T> task, Func<T, U> onSuccess) =>
 			onSuccess(await task);
 
 		public static async Task<U> Then<T, U>(this Task<T> task, Func<T, Task<U>> onSuccess) =>
 			await onSuccess(await task);
 
-		public static async Task<Result<U, E>> Then<T, U, E>(
-			this Task<T> task,
-			Func<T, U> onSuccess,
-			Func<Exception, E> onFailure
-		) {
-			try {
-				return Result.Success<U, E>(onSuccess(await task));
-			} catch (Exception e) {
-				return Result.Failure<U, E>(onFailure(e));
-			}
-		}
+		#endregion
 
-		public static Task<Result<U, E>> Then<T, U, E>(
-			this Task<T> task,
-			Func<T, Task<U>> onSuccess,
-			Func<Exception, E> onFailure
-		) =>
-			task.Then(
-				onSuccess,
-				e => Task.Run(() => onFailure(e))
-			);
-
-		public static Task<Result<U, E>> Then<T, U, E>(
-			this Task<T> task,
-			Func<T, U> onSuccess,
-			Func<Exception, Task<E>> onFailure
-		) =>
-			task.Then(
-				value => Task.Run(() => onSuccess(value)),
-				onFailure
-			);
-
-		public static Task<Result<U, E>> Then<T, U, E>(
-			this Task<T> task,
-			Func<T, Task<U>> onSuccess,
-			Func<Exception, Task<E>> onFailure
-		) {
-			return Convert().Unwrap();
-
-			async Task<Task<Result<U, E>>> Convert() {
-				try {
-					return onSuccess(await task).Then(Result.Success<U, E>);
-				} catch (Exception e) {
-					return onFailure(e).Then(Result.Failure<U, E>);
-				}
-			}
-		}
+		#region else
 
 		public static async Task<T> Else<T>(this Task<T> task, Action onFailure) {
 			try {
@@ -89,16 +59,31 @@ namespace DitzyExtensions {
 		}
 
 		public static Task<Result<T, E>> Else<T, E>(this Task<T> task, Func<E> onFailure) =>
-			task.Then<T, T, E>(value => value, _ => onFailure());
+			task.Else(_ => onFailure());
 
-		public static Task<Result<T, E>> Else<T, E>(this Task<T> task, Func<Exception, E> onFailure) =>
-			task.Then<T, T, E>(value => value, onFailure);
+		public static async Task<Result<T, E>> Else<T, E>(this Task<T> task, Func<Exception, E> onFailure) {
+			try {
+				return Result.Success<T, E>(await task);
+			} catch (Exception e) {
+				return Result.Failure<T, E>(onFailure(e));
+			}
+		}
 
-		public static Task<Result<T, E>> Else<T, E>(this Task<T> task, Func<Task<E>> onFailure) =>
-			task.Then<T, T, E>(value => value, _ => onFailure());
+		public static Task<Result<T, E>> Else<T, E>(this Task<T> task, Func<Task<E>> onFailure) {
+			return task.Else(_ => onFailure());
+		}
 
-		public static Task<Result<T, E>> Else<T, E>(this Task<T> task, Func<Exception, Task<E>> onFailure) =>
-			task.Then<T, T, E>(value => value, onFailure);
+		public static async Task<Result<T, E>> Else<T, E>(this Task<T> task, Func<Exception, Task<E>> onFailure) {
+			try {
+				return Result.Success<T, E>(await task);
+			} catch (Exception e) {
+				return Result.Failure<T, E>(await onFailure(e));
+			}
+		}
+
+		#endregion
+
+		#region enumerables
 
 		public static async Task<IEnumerable<U>> Select<T, U>(this Task<IEnumerable<T>> task, Func<T, U> transform) =>
 			(await task).Select(transform);
@@ -109,5 +94,7 @@ namespace DitzyExtensions {
 					return value;
 				}
 			);
+
+		#endregion
 	}
 }
