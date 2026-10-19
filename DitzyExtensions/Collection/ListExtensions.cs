@@ -1,4 +1,4 @@
-/*
+﻿/*
  SPDX-License-Identifier: MIT
 
  Copyright 2025 ditzy
@@ -34,7 +34,10 @@ namespace DitzyExtensions.Collection {
 				.Where(result => result.Item1)
 				.Select(result => result.Item2);
 
-		public static IEnumerable<U> SelectWhere<T, U>(this IEnumerable<T> source, Func<T, int, (bool, U)> filteredSelector) =>
+		public static IEnumerable<U> SelectWhere<T, U>(
+			this IEnumerable<T> source,
+			Func<T, int, (bool, U)> filteredSelector
+		) =>
 			source
 				.Select(filteredSelector)
 				.Where(result => result.Item1)
@@ -174,13 +177,12 @@ namespace DitzyExtensions.Collection {
 			if (comparer is null) {
 				comparer = Comparer<U>.Default;
 			}
-			
+
 			T minEntry = default;
 			U minKey = default;
 			var started = false;
 
-			source.ForEach(
-				(t, i) => {
+			source.ForEach((t, i) => {
 					var newKey = keySelector(t, i);
 
 					if (!started) {
