@@ -37,6 +37,12 @@ namespace DitzyExtensions.Collection {
 				.Where(result => result.Item1)
 				.Select(result => result.Item2);
 
+		public static IEnumerable<U> SelectWhere<T, U>(this IEnumerable<T> source, Func<T, int, (bool, U)> filteredSelector) =>
+			source
+				.Select(filteredSelector)
+				.Where(result => result.Item1)
+				.Select(result => result.Item2);
+
 #if N48_S2
 		public static IList<T> AsList<T>(this IEnumerable<T> source) =>
 			source.ToList().AsReadOnly();
