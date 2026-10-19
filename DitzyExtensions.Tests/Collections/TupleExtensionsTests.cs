@@ -1032,7 +1032,7 @@ namespace DitzyExtensions.Tests.Collections {
 			Arbs.Int().DictWith(Arbs.Int()),
 			dict => {
 				var expected = dict.SelectEntries((k, v) => (k, v));
-				dict.AsPairs().Should().ContainExactlyInAnyOrder(expected);
+				dict.AsPairs().CollectionShould().ContainExactlyInAnyOrder(expected);
 			}
 		);
 
