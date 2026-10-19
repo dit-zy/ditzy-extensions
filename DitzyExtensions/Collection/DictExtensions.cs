@@ -77,15 +77,33 @@ namespace DitzyExtensions.Collection {
 #endif
 			source.Select(entry => (entry.Key, entry.Value)).AsMutableDict();
 
-		public static IDictionary<K, V> AsMutableDict<K, V>(this IEnumerable<(K, V)> source)
+		public static IDictionary<K, V> AsMutableDict<K, V>(this IEnumerable<(K key, V value)> source)
 #if N48_S2
 			=>
 #else
 			where K : notnull =>
 #endif
-			source
-				.AsDict()
-				.ToDictionary(entry => entry.Key, entry => entry.Value);
+			source.ToDictionary(entry => entry.key, entry => entry.value);
+
+		public static IDictionary<K, V> AsMutableDict<K, V>(this IEnumerable<V> source, Func<V, K> keySelector)
+#if N48_S2
+			=>
+#else
+			where K : notnull =>
+#endif
+			source.ToDictionary(keySelector);
+
+		public static IDictionary<K, V> AsMutableDict<T, K, V>(
+			this IEnumerable<T> source,
+			Func<T, K> keySelector,
+			Func<T, V> valueSelector
+		)
+#if N48_S2
+			=>
+#else
+			where K : notnull =>
+#endif
+			source.ToDictionary(keySelector, valueSelector);
 
 		public static IMultiDict<K, V> AsMultiDict<K, V>(this IEnumerable<KeyValuePair<K, V>> source)
 #if N48_S2
