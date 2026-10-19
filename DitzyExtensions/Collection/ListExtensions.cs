@@ -1,4 +1,4 @@
-﻿/*
+/*
  SPDX-License-Identifier: MIT
 
  Copyright 2025 ditzy
@@ -9,14 +9,11 @@
  */
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 using System.Text;
 using CSharpFunctionalExtensions;
-#if !N48_S2
-using System.Collections.Immutable;
-#endif
 
 namespace DitzyExtensions.Collection {
 	public static class ListExtensions {
@@ -52,11 +49,7 @@ namespace DitzyExtensions.Collection {
 #endif
 
 		public static ISet<T> AsSet<T>(this IEnumerable<T> source) =>
-#if N48_S2
-			new HashSet<T>(source);
-#else
 			source.ToImmutableHashSet();
-#endif
 
 		public static IList<T> AsMutableList<T>(this IEnumerable<T> source) =>
 			source.ToList();

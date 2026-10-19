@@ -9,6 +9,7 @@
  */
 
 using System.Collections.Generic;
+using System.Linq;
 using DitzyExtensions.Collection;
 using FluentAssertions;
 using FluentAssertions.Collections;
@@ -76,6 +77,53 @@ namespace DitzyExtensions.Testing.Assertions.Collections {
 			} else if (extra.IsNotEmpty()) {
 				chain.FailWith(
 					"Expected {context:collection} {0} to contain exactly the values {1}{reason}.\n\nextra: {3}",
+					Subject,
+					expectedList,
+					extra
+				);
+			}
+
+			return new AndConstraint<CollectionsAssertions<TCollection, T, TAssertions>>(this);
+		}
+
+		[CustomAssertion]
+		public AndConstraint<CollectionsAssertions<TCollection, T, TAssertions>>
+			NonUniquelyContainExactly(IEnumerable<T> expected, string because = "", params object[] becauseArgs) {
+			var actual = Subject.AsList();
+			var expectedList = expected.AsList();
+
+			var chain = CurrentAssertionChain;
+
+			chain = chain.BecauseOf(because, becauseArgs);
+
+			var missing = expectedList
+				.Where(x => !actual.Contains(x))
+				.AsList();
+
+			var extra = actual
+				.Where(x => !expectedList.Contains(x))
+				.AsList();
+
+			chain = chain.ForCondition(missing.IsEmpty() && extra.IsEmpty());
+			
+			if (missing.IsNotEmpty() && extra.IsNotEmpty()) {
+				chain.FailWith(
+					"Expected {context:collection} {0} to non-uniquely contain exactly the values {1}{reason}.\n\nmissing: {2}\n\nextra: {3}",
+					Subject,
+					expectedList,
+					missing,
+					extra
+				);
+			} else if (missing.IsNotEmpty()) {
+				chain.FailWith(
+					"Expected {context:collection} {0} to non-uniquely contain exactly the values {1}{reason}.\n\nmissing: {2}",
+					Subject,
+					expectedList,
+					missing
+				);
+			} else if (extra.IsNotEmpty()) {
+				chain.FailWith(
+					"Expected {context:collection} {0} to non-uniquely contain exactly the values {1}{reason}.\n\nextra: {3}",
 					Subject,
 					expectedList,
 					extra

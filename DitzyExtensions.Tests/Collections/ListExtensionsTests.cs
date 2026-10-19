@@ -11,6 +11,7 @@
 using System;
 using System.Collections.Generic;
 using DitzyExtensions.Collection;
+using DitzyExtensions.Testing.Assertions.Collections;
 using DitzyExtensions.Testing.FsCheck;
 using FluentAssertions;
 using FsCheck;
@@ -123,7 +124,7 @@ namespace DitzyExtensions.Tests.Collections {
 			ls => {
 				var actual = ls.AsSet();
 
-				actual.Should().Contain(ls);
+				actual.CollectionShould().NonUniquelyContainExactly(ls);
 				actual.IsReadOnly.Should().BeTrue();
 			}
 		);
@@ -134,7 +135,7 @@ namespace DitzyExtensions.Tests.Collections {
 			ls => {
 				var actual = ls.AsMutableSet();
 
-				actual.Should().Contain(ls);
+				actual.CollectionShould().NonUniquelyContainExactly(ls);
 				actual.IsReadOnly.Should().BeFalse();
 			}
 		);
