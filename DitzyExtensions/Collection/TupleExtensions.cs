@@ -588,7 +588,7 @@ namespace DitzyExtensions.Collection {
 		
 		#endregion
 
-		public static IEnumerable<(K key, V value)> AsPairs<K, V>(this IDictionary<K, V> source) =>
+		public static IEnumerable<(K key, V value)> AsPairs<K, V>(this IEnumerable<KeyValuePair<K, V>> source) =>
 			source.Select(entry => (entry.Key, entry.Value));
 
 		public static IEnumerable<(A, B)> WithDistinctFirst<A, B>(this IEnumerable<(A, B)> source)
