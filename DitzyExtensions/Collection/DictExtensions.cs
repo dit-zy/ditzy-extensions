@@ -394,6 +394,18 @@ namespace DitzyExtensions.Collection {
 		}
 
 		public static IDictionary<K, V> UseToUpdate<K, V>(
+			this IEnumerable<KeyValuePair<K, V>> updateEntries,
+			IDictionary<K, V> target
+#if N48_S2
+		) =>
+#else
+		) where K : notnull =>
+#endif
+			updateEntries
+				.AsPairs()
+				.UseToUpdate(target);
+
+		public static IDictionary<K, V> UseToUpdate<K, V>(
 			this IEnumerable<(K, V)> updateEntries,
 			IDictionary<K, V> target
 #if N48_S2
