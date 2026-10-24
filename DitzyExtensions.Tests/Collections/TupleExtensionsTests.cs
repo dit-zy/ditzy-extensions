@@ -106,7 +106,7 @@ namespace DitzyExtensions.Tests.Collections {
 		);
 
 		#endregion
-		
+
 		#region select element with transform
 
 		[Property]
@@ -334,7 +334,176 @@ namespace DitzyExtensions.Tests.Collections {
 		);
 
 		#endregion
-		
+		#region select over
+
+		[Property]
+		public Property SelectOverFirst_2() => FCU.ForAll(
+			Arbs.Int().Choose2().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (TestTransform(tup.a), tup.b));
+				ls.SelectOverFirst(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverFirst_3() => FCU.ForAll(
+			Arbs.Int().Choose3().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (TestTransform(tup.a), tup.b, tup.c));
+				ls.SelectOverFirst(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverFirst_4() => FCU.ForAll(
+			Arbs.Int().Choose4().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (TestTransform(tup.a), tup.b, tup.c, tup.d));
+				ls.SelectOverFirst(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverSecond_2() => FCU.ForAll(
+			Arbs.Int().Choose2().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (tup.a, TestTransform(tup.b)));
+				ls.SelectOverSecond(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverSecond_3() => FCU.ForAll(
+			Arbs.Int().Choose3().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (tup.a, TestTransform(tup.b), tup.c));
+				ls.SelectOverSecond(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverSecond_4() => FCU.ForAll(
+			Arbs.Int().Choose4().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (tup.a, TestTransform(tup.b), tup.c, tup.d));
+				ls.SelectOverSecond(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverThird_3() => FCU.ForAll(
+			Arbs.Int().Choose3().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (tup.a, tup.b, TestTransform(tup.c)));
+				ls.SelectOverThird(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverThird_4() => FCU.ForAll(
+			Arbs.Int().Choose4().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (tup.a, tup.b, TestTransform(tup.c), tup.d));
+				ls.SelectOverThird(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverFourth_4() => FCU.ForAll(
+			Arbs.Int().Choose4().ListOf(),
+			ls => {
+				var expected = ls.Select(tup => (tup.a, tup.b, tup.c, TestTransform(tup.d)));
+				ls.SelectOverFourth(TestTransform).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		#endregion
+
+		#region select over with index
+
+		[Property]
+		public Property SelectOverFirst_Index_2() => FCU.ForAll(
+			Arbs.Int().Choose2().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (TestTransform2(tup.a, i), tup.b));
+				ls.SelectOverFirst(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverFirst_Index_3() => FCU.ForAll(
+			Arbs.Int().Choose3().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (TestTransform2(tup.a, i), tup.b, tup.c));
+				ls.SelectOverFirst(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverFirst_Index_4() => FCU.ForAll(
+			Arbs.Int().Choose4().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (TestTransform2(tup.a, i), tup.b, tup.c, tup.d));
+				ls.SelectOverFirst(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverSecond_Index_2() => FCU.ForAll(
+			Arbs.Int().Choose2().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (tup.a, TestTransform2(tup.b, i)));
+				ls.SelectOverSecond(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverSecond_Index_3() => FCU.ForAll(
+			Arbs.Int().Choose3().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (tup.a, TestTransform2(tup.b, i), tup.c));
+				ls.SelectOverSecond(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverSecond_Index_4() => FCU.ForAll(
+			Arbs.Int().Choose4().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (tup.a, TestTransform2(tup.b, i), tup.c, tup.d));
+				ls.SelectOverSecond(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverThird_Index_3() => FCU.ForAll(
+			Arbs.Int().Choose3().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (tup.a, tup.b, TestTransform2(tup.c, i)));
+				ls.SelectOverThird(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverThird_Index_4() => FCU.ForAll(
+			Arbs.Int().Choose4().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (tup.a, tup.b, TestTransform2(tup.c, i), tup.d));
+				ls.SelectOverThird(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		[Property]
+		public Property SelectOverFourth_Index_4() => FCU.ForAll(
+			Arbs.Int().Choose4().ListOf(),
+			ls => {
+				var expected = ls.Select((tup, i) => (tup.a, tup.b, tup.c, TestTransform2(tup.d, i)));
+				ls.SelectOverFourth(TestTransform2).Should().BeEquivalentTo(expected);
+			}
+		);
+
+		#endregion
+
 		#region where element
 
 		[Property]

@@ -336,6 +336,118 @@ namespace DitzyExtensions.Collection {
 
 		#endregion
 
+		#region select over
+
+		public static IEnumerable<(R t, U u)> SelectOverFirst<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<T, R> transform
+		) =>
+			source.Select(tuple => (transform(tuple.t), tuple.u));
+
+		public static IEnumerable<(R t, U u, V v)> SelectOverFirst<T, U, V, R>(
+			this IEnumerable<(T t, U u, V v)> source,
+			Func<T, R> transform
+		) =>
+			source.Select(tuple => (transform(tuple.t), tuple.u, tuple.v));
+
+		public static IEnumerable<(R t, U u, V v, W w)> SelectOverFirst<T, U, V, W, R>(
+			this IEnumerable<(T t, U u, V v, W w)> source,
+			Func<T, R> transform
+		) =>
+			source.Select(tuple => (transform(tuple.t), tuple.u, tuple.v, tuple.w));
+
+		public static IEnumerable<(T t, R u)> SelectOverSecond<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<U, R> transform
+		) =>
+			source.Select(tuple => (tuple.t, transform(tuple.u)));
+
+		public static IEnumerable<(T t, R u, V v)> SelectOverSecond<T, U, V, R>(
+			this IEnumerable<(T t, U u, V v)> source,
+			Func<U, R> transform
+		) =>
+			source.Select(tuple => (tuple.t, transform(tuple.u), tuple.v));
+
+		public static IEnumerable<(T t, R u, V v, W w)> SelectOverSecond<T, U, V, W, R>(
+			this IEnumerable<(T t, U u, V v, W w)> source,
+			Func<U, R> transform
+		) =>
+			source.Select(tuple => (tuple.t, transform(tuple.u), tuple.v, tuple.w));
+
+		public static IEnumerable<(T t, U u, R v)> SelectOverThird<T, U, V, R>(
+			this IEnumerable<(T t, U u, V v)> source,
+			Func<V, R> transform
+		) =>
+			source.Select(tuple => (tuple.t, tuple.u, transform(tuple.v)));
+
+		public static IEnumerable<(T t, U u, R v, W w)> SelectOverThird<T, U, V, W, R>(
+			this IEnumerable<(T t, U u, V v, W w)> source,
+			Func<V, R> transform
+		) =>
+			source.Select(tuple => (tuple.t, tuple.u, transform(tuple.v), tuple.w));
+
+		public static IEnumerable<(T t, U u, V v, R w)> SelectOverFourth<T, U, V, W, R>(
+			this IEnumerable<(T t, U u, V v, W w)> source,
+			Func<W, R> transform
+		) =>
+			source.Select(tuple => (tuple.t, tuple.u, tuple.v, transform(tuple.w)));
+
+		public static IEnumerable<(R t, U u)> SelectOverFirst<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<T, int, R> transform
+		) =>
+			source.Select((tuple, i) => (transform(tuple.t, i), tuple.u));
+
+		public static IEnumerable<(R t, U u, V v)> SelectOverFirst<T, U, V, R>(
+			this IEnumerable<(T t, U u, V v)> source,
+			Func<T, int, R> transform
+		) =>
+			source.Select((tuple, i) => (transform(tuple.t, i), tuple.u, tuple.v));
+
+		public static IEnumerable<(R t, U u, V v, W w)> SelectOverFirst<T, U, V, W, R>(
+			this IEnumerable<(T t, U u, V v, W w)> source,
+			Func<T, int, R> transform
+		) =>
+			source.Select((tuple, i) => (transform(tuple.t, i), tuple.u, tuple.v, tuple.w));
+
+		public static IEnumerable<(T t, R u)> SelectOverSecond<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<U, int, R> transform
+		) =>
+			source.Select((tuple, i) => (tuple.t, transform(tuple.u, i)));
+
+		public static IEnumerable<(T t, R u, V v)> SelectOverSecond<T, U, V, R>(
+			this IEnumerable<(T t, U u, V v)> source,
+			Func<U, int, R> transform
+		) =>
+			source.Select((tuple, i) => (tuple.t, transform(tuple.u, i), tuple.v));
+
+		public static IEnumerable<(T t, R u, V v, W w)> SelectOverSecond<T, U, V, W, R>(
+			this IEnumerable<(T t, U u, V v, W w)> source,
+			Func<U, int, R> transform
+		) =>
+			source.Select((tuple, i) => (tuple.t, transform(tuple.u, i), tuple.v, tuple.w));
+
+		public static IEnumerable<(T t, U u, R v)> SelectOverThird<T, U, V, R>(
+			this IEnumerable<(T t, U u, V v)> source,
+			Func<V, int, R> transform
+		) =>
+			source.Select((tuple, i) => (tuple.t, tuple.u, transform(tuple.v, i)));
+
+		public static IEnumerable<(T t, U u, R v, W w)> SelectOverThird<T, U, V, W, R>(
+			this IEnumerable<(T t, U u, V v, W w)> source,
+			Func<V, int, R> transform
+		) =>
+			source.Select((tuple, i) => (tuple.t, tuple.u, transform(tuple.v, i), tuple.w));
+
+		public static IEnumerable<(T t, U u, V v, R w)> SelectOverFourth<T, U, V, W, R>(
+			this IEnumerable<(T t, U u, V v, W w)> source,
+			Func<W, int, R> transform
+		) =>
+			source.Select((tuple, i) => (tuple.t, tuple.u, tuple.v, transform(tuple.w, i)));
+
+		#endregion
+
 		#region where
 
 		public static IEnumerable<(T t, U u)> WhereFirst<T, U>(
