@@ -16,7 +16,6 @@ using DitzyExtensions.Functional;
 
 namespace DitzyExtensions.Collection {
 	public static class TupleExtensions {
-		
 		#region select
 
 		public static IEnumerable<T> SelectFirst<T, U>(this IEnumerable<(T t, U u)> source) =>
@@ -46,7 +45,10 @@ namespace DitzyExtensions.Collection {
 		public static IEnumerable<W> SelectFourth<T, U, V, W>(this IEnumerable<(T t, U u, V v, W w)> source) =>
 			source.Select(tuple => tuple.w);
 
-		public static IEnumerable<R> SelectFirst<T, U, R>(this IEnumerable<(T t, U u)> source, Func<T, R> transform) =>
+		public static IEnumerable<R> SelectFirst<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<T, R> transform
+		) =>
 			source.Select(tuple => transform(tuple.t));
 
 		public static IEnumerable<R> SelectFirst<T, U, V, R>(
@@ -61,7 +63,10 @@ namespace DitzyExtensions.Collection {
 		) =>
 			source.Select(tuple => transform(tuple.t));
 
-		public static IEnumerable<R> SelectSecond<T, U, R>(this IEnumerable<(T t, U u)> source, Func<U, R> transform) =>
+		public static IEnumerable<R> SelectSecond<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<U, R> transform
+		) =>
 			source.Select(tuple => transform(tuple.u));
 
 		public static IEnumerable<R> SelectSecond<T, U, V, R>(
@@ -93,7 +98,7 @@ namespace DitzyExtensions.Collection {
 			Func<W, R> transform
 		) =>
 			source.Select(tuple => transform(tuple.w));
-		
+
 		public static IEnumerable<R> SelectFirst<T, U, R>(this IEnumerable<(T t, U u)> source, Func<T, int, R> transform) =>
 			source.Select((tuple, i) => transform(tuple.t, i));
 
@@ -109,7 +114,10 @@ namespace DitzyExtensions.Collection {
 		) =>
 			source.Select((tuple, i) => transform(tuple.t, i));
 
-		public static IEnumerable<R> SelectSecond<T, U, R>(this IEnumerable<(T t, U u)> source, Func<U, int, R> transform) =>
+		public static IEnumerable<R> SelectSecond<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<U, int, R> transform
+		) =>
 			source.Select((tuple, i) => transform(tuple.u, i));
 
 		public static IEnumerable<R> SelectSecond<T, U, V, R>(
@@ -177,12 +185,15 @@ namespace DitzyExtensions.Collection {
 			Func<T, U, V, W, int, R> transform
 		) =>
 			source.Select((tuple, i) => transform(tuple.t, tuple.u, tuple.v, tuple.w, i));
-		
+
 		#endregion
-		
+
 		#region select many
 
-		public static IEnumerable<R> SelectManyFirst<T, U, R>(this IEnumerable<(T t, U u)> source, Func<T, IEnumerable<R>> transform) =>
+		public static IEnumerable<R> SelectManyFirst<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<T, IEnumerable<R>> transform
+		) =>
 			source.SelectMany(tuple => transform(tuple.t));
 
 		public static IEnumerable<R> SelectManyFirst<T, U, V, R>(
@@ -197,7 +208,10 @@ namespace DitzyExtensions.Collection {
 		) =>
 			source.SelectMany(tuple => transform(tuple.t));
 
-		public static IEnumerable<R> SelectManySecond<T, U, R>(this IEnumerable<(T t, U u)> source, Func<U, IEnumerable<R>> transform) =>
+		public static IEnumerable<R> SelectManySecond<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<U, IEnumerable<R>> transform
+		) =>
 			source.SelectMany(tuple => transform(tuple.u));
 
 		public static IEnumerable<R> SelectManySecond<T, U, V, R>(
@@ -229,8 +243,11 @@ namespace DitzyExtensions.Collection {
 			Func<W, IEnumerable<R>> transform
 		) =>
 			source.SelectMany(tuple => transform(tuple.w));
-		
-		public static IEnumerable<R> SelectManyFirst<T, U, R>(this IEnumerable<(T t, U u)> source, Func<T, int, IEnumerable<R>> transform) =>
+
+		public static IEnumerable<R> SelectManyFirst<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<T, int, IEnumerable<R>> transform
+		) =>
 			source.SelectMany((tuple, i) => transform(tuple.t, i));
 
 		public static IEnumerable<R> SelectManyFirst<T, U, V, R>(
@@ -245,7 +262,10 @@ namespace DitzyExtensions.Collection {
 		) =>
 			source.SelectMany((tuple, i) => transform(tuple.t, i));
 
-		public static IEnumerable<R> SelectManySecond<T, U, R>(this IEnumerable<(T t, U u)> source, Func<U, int, IEnumerable<R>> transform) =>
+		public static IEnumerable<R> SelectManySecond<T, U, R>(
+			this IEnumerable<(T t, U u)> source,
+			Func<U, int, IEnumerable<R>> transform
+		) =>
 			source.SelectMany((tuple, i) => transform(tuple.u, i));
 
 		public static IEnumerable<R> SelectManySecond<T, U, V, R>(
@@ -313,12 +333,15 @@ namespace DitzyExtensions.Collection {
 			Func<T, U, V, W, int, IEnumerable<R>> transform
 		) =>
 			source.SelectMany((tuple, i) => transform(tuple.t, tuple.u, tuple.v, tuple.w, i));
-		
+
 		#endregion
 
 		#region where
 
-		public static IEnumerable<(T t, U u)> WhereFirst<T, U>(this IEnumerable<(T t, U u)> source, Func<T, bool> transform) =>
+		public static IEnumerable<(T t, U u)> WhereFirst<T, U>(
+			this IEnumerable<(T t, U u)> source,
+			Func<T, bool> transform
+		) =>
 			source.Where(tuple => transform(tuple.t));
 
 		public static IEnumerable<(T t, U u, V v)> WhereFirst<T, U, V>(
@@ -333,7 +356,10 @@ namespace DitzyExtensions.Collection {
 		) =>
 			source.Where(tuple => transform(tuple.t));
 
-		public static IEnumerable<(T t, U u)> WhereSecond<T, U>(this IEnumerable<(T t, U u)> source, Func<U, bool> transform) =>
+		public static IEnumerable<(T t, U u)> WhereSecond<T, U>(
+			this IEnumerable<(T t, U u)> source,
+			Func<U, bool> transform
+		) =>
 			source.Where(tuple => transform(tuple.u));
 
 		public static IEnumerable<(T t, U u, V v)> WhereSecond<T, U, V>(
@@ -365,8 +391,11 @@ namespace DitzyExtensions.Collection {
 			Func<W, bool> transform
 		) =>
 			source.Where(tuple => transform(tuple.w));
-		
-		public static IEnumerable<(T t, U u)> WhereFirst<T, U>(this IEnumerable<(T t, U u)> source, Func<T, int, bool> transform) =>
+
+		public static IEnumerable<(T t, U u)> WhereFirst<T, U>(
+			this IEnumerable<(T t, U u)> source,
+			Func<T, int, bool> transform
+		) =>
 			source.Where((tuple, i) => transform(tuple.t, i));
 
 		public static IEnumerable<(T t, U u, V v)> WhereFirst<T, U, V>(
@@ -381,7 +410,10 @@ namespace DitzyExtensions.Collection {
 		) =>
 			source.Where((tuple, i) => transform(tuple.t, i));
 
-		public static IEnumerable<(T t, U u)> WhereSecond<T, U>(this IEnumerable<(T t, U u)> source, Func<U, int, bool> transform) =>
+		public static IEnumerable<(T t, U u)> WhereSecond<T, U>(
+			this IEnumerable<(T t, U u)> source,
+			Func<U, int, bool> transform
+		) =>
 			source.Where((tuple, i) => transform(tuple.u, i));
 
 		public static IEnumerable<(T t, U u, V v)> WhereSecond<T, U, V>(
@@ -451,10 +483,13 @@ namespace DitzyExtensions.Collection {
 			source.Where((tuple, i) => transform(tuple.t, tuple.u, tuple.v, tuple.w, i));
 
 		#endregion
-		
+
 		#region foreach
 
-		public static IEnumerable<(T t, U u)> ForEachFirst<T, U>(this IEnumerable<(T t, U u)> source, Action<T> transform) =>
+		public static IEnumerable<(T t, U u)> ForEachFirst<T, U>(
+			this IEnumerable<(T t, U u)> source,
+			Action<T> transform
+		) =>
 			source.ForEach(tuple => transform(tuple.t));
 
 		public static IEnumerable<(T t, U u, V v)> ForEachFirst<T, U, V>(
@@ -469,7 +504,10 @@ namespace DitzyExtensions.Collection {
 		) =>
 			source.ForEach(tuple => transform(tuple.t));
 
-		public static IEnumerable<(T t, U u)> ForEachSecond<T, U>(this IEnumerable<(T t, U u)> source, Action<U> transform) =>
+		public static IEnumerable<(T t, U u)> ForEachSecond<T, U>(
+			this IEnumerable<(T t, U u)> source,
+			Action<U> transform
+		) =>
 			source.ForEach(tuple => transform(tuple.u));
 
 		public static IEnumerable<(T t, U u, V v)> ForEachSecond<T, U, V>(
@@ -501,8 +539,11 @@ namespace DitzyExtensions.Collection {
 			Action<W> transform
 		) =>
 			source.ForEach(tuple => transform(tuple.w));
-		
-		public static IEnumerable<(T t, U u)> ForEachFirst<T, U>(this IEnumerable<(T t, U u)> source, Action<T, int> transform) =>
+
+		public static IEnumerable<(T t, U u)> ForEachFirst<T, U>(
+			this IEnumerable<(T t, U u)> source,
+			Action<T, int> transform
+		) =>
 			source.ForEach((tuple, i) => transform(tuple.t, i));
 
 		public static IEnumerable<(T t, U u, V v)> ForEachFirst<T, U, V>(
@@ -517,7 +558,10 @@ namespace DitzyExtensions.Collection {
 		) =>
 			source.ForEach((tuple, i) => transform(tuple.t, i));
 
-		public static IEnumerable<(T t, U u)> ForEachSecond<T, U>(this IEnumerable<(T t, U u)> source, Action<U, int> transform) =>
+		public static IEnumerable<(T t, U u)> ForEachSecond<T, U>(
+			this IEnumerable<(T t, U u)> source,
+			Action<U, int> transform
+		) =>
 			source.ForEach((tuple, i) => transform(tuple.u, i));
 
 		public static IEnumerable<(T t, U u, V v)> ForEachSecond<T, U, V>(
@@ -585,7 +629,7 @@ namespace DitzyExtensions.Collection {
 			Action<T, U, V, W, int> transform
 		) =>
 			source.ForEach((tuple, i) => transform(tuple.t, tuple.u, tuple.v, tuple.w, i));
-		
+
 		#endregion
 
 		public static IEnumerable<(K key, V value)> AsPairs<K, V>(this IEnumerable<KeyValuePair<K, V>> source) =>
@@ -747,11 +791,11 @@ namespace DitzyExtensions.Collection {
 		}
 
 		#endregion
-		
+
 #if NET7_0_OR_GREATER
 		public static T Sum<T>(this (T a, T b) tuple) where T : INumber<T> =>
 			tuple.a + tuple.b;
-		
+
 		public static T Sum<T>(this (T a, T b, T c) tuple) where T : INumber<T> =>
 			tuple.a + tuple.b + tuple.c;
 
