@@ -89,11 +89,11 @@ namespace DitzyExtensions.Tests {
 							var actual = getActual(method, v);
 							var expected = getExpected(method.Name, v);
 							if (typeof(To) == typeof(Vector2)) {
-								((Vector2)(object)actual).Should().Equal((Vector2)(object)expected, because: method.Name);
+								((Vector2)(object)actual).Should().Be((Vector2)(object)expected, because: method.Name);
 							} else if (typeof(To) == typeof(Vector3)) {
-								((Vector3)(object)actual).Should().Equal((Vector3)(object)expected, because: method.Name);
+								((Vector3)(object)actual).Should().Be((Vector3)(object)expected, because: method.Name);
 							} else {
-								((Vector4)(object)actual).Should().Equal((Vector4)(object)expected, because: method.Name);
+								((Vector4)(object)actual).Should().Be((Vector4)(object)expected, because: method.Name);
 							}
 						}
 					)

@@ -29,8 +29,8 @@ namespace DitzyExtensions.Tests.TestUtils {
 		protected virtual float Z => throw new ArgumentException($"{typeof(S)} has no Z component.");
 		protected virtual float W => throw new ArgumentException($"{typeof(S)} has no W component.");
 
-		protected virtual float GetMagnitudeSq(S vector) => throw new NotImplementedException();
-		protected virtual float GetDiffMagnitudeSq(S other) => throw new NotImplementedException();
+		protected bool IsFinite(float component) => !float.IsNaN(component) && !float.IsInfinity(component);
+		protected virtual bool IsFinite(S vector) => throw new NotImplementedException();
 
 		[CustomAssertion]
 		public AndConstraint<VectorAssertions<S, A>> HaveX(
@@ -68,7 +68,7 @@ namespace DitzyExtensions.Tests.TestUtils {
 		) =>
 			HaveComponent("W", W, w, toleranceFactor, because, becauseArgs);
 
-		private AndConstraint<VectorAssertions<S, A>> HaveComponent(
+		protected AndConstraint<VectorAssertions<S, A>> HaveComponent(
 			string componentName,
 			float componentValue,
 			float expectedValue,
@@ -76,11 +76,9 @@ namespace DitzyExtensions.Tests.TestUtils {
 			string because,
 			object[] becauseArgs
 		) {
-			var xTolerance = Math.Abs(expectedValue * toleranceFactor);
-			var xCond = Math.Abs(componentValue - expectedValue) <= xTolerance;
 			_chain
 				.BecauseOf(because, becauseArgs)
-				.ForCondition(xCond)
+				.ForCondition(CompareComponent(componentValue, expectedValue, toleranceFactor))
 				.WithDefaultIdentifier(Identifier)
 				.FailWith(
 					"Expected {context} to have an {2} component of {0}{reason}, but found {1}.",
@@ -93,22 +91,34 @@ namespace DitzyExtensions.Tests.TestUtils {
 		}
 
 		[CustomAssertion]
-		public AndConstraint<VectorAssertions<S, A>> Equal(
+		public AndConstraint<VectorAssertions<S, A>> Be(
 			S expected,
 			float toleranceFactor = 0,
 			string because = "",
 			params object[] becauseArgs
 		) {
-			var tolerance = GetMagnitudeSq(expected) * toleranceFactor;
-			var diff = GetDiffMagnitudeSq(expected);
 			_chain
 				.BecauseOf(because, becauseArgs)
-				.ForCondition(diff <= tolerance)
+				.ForCondition(CompareVectors(Subject, expected, toleranceFactor))
 				.WithDefaultIdentifier(Identifier)
 				.FailWith("Expected {context} to equal {0}{reason}, but found {1}.", expected, Subject);
 
 			return new AndConstraint<VectorAssertions<S, A>>(this);
 		}
+
+		protected bool CompareVectors(S a, S b, float toleranceFactor) {
+			if (a != null && a.Equals(b)) return true;
+			if (!IsFinite(a) || !IsFinite(b)) return false;
+			if (toleranceFactor <= 0f) return false;
+			return CompareComponents(a, b, toleranceFactor);
+		}
+
+		protected bool CompareComponent(float a, float b, float toleranceFactor) {
+			float scale = Math.Max(Math.Abs(a), Math.Abs(b));
+			return Math.Abs((a / scale) - (b / scale)) <= toleranceFactor;
+		}
+
+		protected virtual bool CompareComponents(S a, S b, float toleranceFactor) => throw new NotImplementedException();
 	}
 
 	public class Vector2Assertions : VectorAssertions<Vector2, Vector2Assertions> {
@@ -116,8 +126,12 @@ namespace DitzyExtensions.Tests.TestUtils {
 		protected override string Identifier => "vector2";
 		protected override float X => Subject.X;
 		protected override float Y => Subject.Y;
-		protected override float GetMagnitudeSq(Vector2 vector) => vector.LengthSquared();
-		protected override float GetDiffMagnitudeSq(Vector2 other) => (Subject - other).LengthSquared();
+
+		protected override bool IsFinite(Vector2 vector) =>
+			IsFinite(vector.X) && IsFinite(vector.Y);
+
+		protected override bool CompareComponents(Vector2 a, Vector2 b, float toleranceFactor) =>
+			CompareComponent(a.X, b.X, toleranceFactor) && CompareComponent(a.Y, b.Y, toleranceFactor);
 	}
 
 	public class Vector3Assertions : VectorAssertions<Vector3, Vector3Assertions> {
@@ -126,8 +140,14 @@ namespace DitzyExtensions.Tests.TestUtils {
 		protected override float X => Subject.X;
 		protected override float Y => Subject.Y;
 		protected override float Z => Subject.Z;
-		protected override float GetMagnitudeSq(Vector3 vector) => vector.LengthSquared();
-		protected override float GetDiffMagnitudeSq(Vector3 other) => (Subject - other).LengthSquared();
+
+		protected override bool IsFinite(Vector3 vector) =>
+			IsFinite(vector.X) && IsFinite(vector.Y) && IsFinite(vector.Z);
+
+		protected override bool CompareComponents(Vector3 a, Vector3 b, float toleranceFactor) =>
+			CompareComponent(a.X, b.X, toleranceFactor)
+			&& CompareComponent(a.Y, b.Y, toleranceFactor)
+			&& CompareComponent(a.Z, b.Z, toleranceFactor);
 	}
 
 	public class Vector4Assertions : VectorAssertions<Vector4, Vector4Assertions> {
@@ -137,7 +157,14 @@ namespace DitzyExtensions.Tests.TestUtils {
 		protected override float Y => Subject.Y;
 		protected override float Z => Subject.Z;
 		protected override float W => Subject.W;
-		protected override float GetMagnitudeSq(Vector4 vector) => vector.LengthSquared();
-		protected override float GetDiffMagnitudeSq(Vector4 other) => (Subject - other).LengthSquared();
+
+		protected override bool IsFinite(Vector4 vector) =>
+			IsFinite(vector.X) && IsFinite(vector.Y) && IsFinite(vector.Z) && IsFinite(vector.W);
+
+		protected override bool CompareComponents(Vector4 a, Vector4 b, float toleranceFactor) =>
+			CompareComponent(a.X, b.X, toleranceFactor)
+			&& CompareComponent(a.Y, b.Y, toleranceFactor)
+			&& CompareComponent(a.Z, b.Z, toleranceFactor)
+			&& CompareComponent(a.W, b.W, toleranceFactor);
 	}
 }
