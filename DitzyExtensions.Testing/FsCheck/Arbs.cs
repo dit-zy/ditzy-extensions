@@ -15,54 +15,163 @@ using System.Numerics;
 using System.Text;
 using CSharpFunctionalExtensions;
 using DitzyExtensions.Collection;
+using DitzyExtensions.Functional;
 using FsCheck;
 using FsCheck.Fluent;
 using static DitzyExtensions.EnumExtensions;
 
 namespace DitzyExtensions.Testing.FsCheck {
 	public static class Arbs {
-		public static Arbitrary<string> String() =>
+		public static Arbitrary<string> String(int? maxLength = null) =>
 			GenFor<UnicodeString>()
-				.Select(s => s.ToString())
-				.ToArbitrary();
-		
-		public static Arbitrary<string> String(string charactersToUse) =>
-			Gen.Elements(charactersToUse.ToArray())
-				.ListOf()
-				.Select(s => new StringBuilder().Append(s).ToString())
+				.Select(s => s
+					.ToString()
+					.Let(str => maxLength.HasValue ? str.Substring(0, Math.Min(maxLength.Value, str.Length)) : str)
+				)
 				.ToArbitrary();
 
-		public static Arbitrary<string> NonEmptyString() =>
-			String()
+		public static Arbitrary<string> String(string charactersToUse, int? maxLength = null) =>
+			Gen.Elements(charactersToUse.ToArray())
+				.ListOf()
+				.Select(s => new StringBuilder()
+					.Append(s)
+					.ToString()
+					.Let(str => maxLength.HasValue ? str.Substring(0, Math.Min(maxLength.Value, str.Length)) : str)
+				)
+				.ToArbitrary();
+
+		public static Arbitrary<string> String(ReadOnlySpan<char> charactersToUse, int? maxLength = null) =>
+			Gen.Elements(charactersToUse.ToArray())
+				.ListOf()
+				.Select(s => new StringBuilder()
+					.Append(s)
+					.ToString()
+					.Let(str => maxLength.HasValue ? str.Substring(0, Math.Min(maxLength.Value, str.Length)) : str)
+				)
+				.ToArbitrary();
+
+		public static Arbitrary<char> Char() =>
+			GenFor<UnicodeChar>()
+				.Select(s => s.Item)
+				.ToArbitrary();
+
+		public static Arbitrary<char> Char(string charactersToUse) =>
+			Gen.Elements(charactersToUse.ToArray())
+				.ToArbitrary();
+
+		public static Arbitrary<char> Char(ReadOnlySpan<char> charactersToUse) =>
+			Gen.Elements(charactersToUse.ToArray())
+				.ToArbitrary();
+
+		public static Arbitrary<string> NonEmptyString(int? maxLength = null) =>
+			String(maxLength)
 				.Generator
 				.Where(s => !string.IsNullOrEmpty(s))
 				.ToArbitrary();
 
-		public static Arbitrary<string> NonEmptyString(string charactersToUse) =>
-			String(charactersToUse)
+		public static Arbitrary<string> NonEmptyString(string charactersToUse, int? maxLength = null) =>
+			String(charactersToUse, maxLength)
+				.Generator
+				.Where(s => !string.IsNullOrEmpty(s))
+				.ToArbitrary();
+
+		public static Arbitrary<string> NonEmptyString(ReadOnlySpan<char> charactersToUse, int? maxLength = null) =>
+			String(charactersToUse, maxLength)
 				.Generator
 				.Where(s => !string.IsNullOrEmpty(s))
 				.ToArbitrary();
 
 		public static Arbitrary<float> Float() =>
-			GenFor<NormalFloat>()
-				.Select(f => (float)f.Get)
+			GenFor<float>()
+				.Where(x => !float.IsNaN(x) && !float.IsInfinity(x))
 				.ToArbitrary();
 
 		public static Arbitrary<double> Double() =>
 			GenFor<double>()
-				.Where(d => !double.IsNaN(d) && !double.IsInfinity(d))
+				.Where(x => !double.IsNaN(x) && !double.IsInfinity(x))
 				.ToArbitrary();
 
-		public static Arbitrary<byte> Byte() => ArbFor<byte>();
+		public static Arbitrary<sbyte> SByte(sbyte min = sbyte.MinValue, sbyte max = sbyte.MaxValue) =>
+			Int(min, max)
+				.Select(i => (sbyte)i)
+				.ToArbitrary();
 
-		public static Arbitrary<short> Short() => ArbFor<short>();
+		public static Arbitrary<byte> Byte(byte min = byte.MinValue, byte max = byte.MaxValue) =>
+			UInt(min, max)
+				.Select(i => (byte)i)
+				.ToArbitrary();
 
-		public static Arbitrary<ushort> UShort() => ArbFor<ushort>();
+		public static Arbitrary<short> Short(short min = short.MinValue, short max = short.MaxValue) =>
+			Int(min, max)
+				.Select(i => (short)i)
+				.ToArbitrary();
 
-		public static Arbitrary<int> Int() => ArbFor<int>();
+		public static Arbitrary<ushort> UShort(ushort min = ushort.MinValue, ushort max = ushort.MaxValue) =>
+			UInt(min, max)
+				.Select(i => (ushort)i)
+				.ToArbitrary();
 
-		public static Arbitrary<uint> UInt() => ArbFor<uint>();
+		public static Arbitrary<int> Int(int min = int.MinValue, int max = int.MaxValue) {
+			if (max < min) {
+				throw new ArgumentOutOfRangeException(nameof(min));
+			}
+
+			var gen = Gen.Sized(size => {
+					long low = min;
+					long high = max;
+
+					if (min < 0) {
+						low = Math.Max(min, -Math.Abs(size * min / 100));
+					}
+
+					if (0 < max) {
+						high = Math.Min(max, Math.Abs(size * max / 100));
+					}
+
+					return Gen.Choose((int)low, (int)high);
+				}
+			);
+
+			var nativeArb = ArbFor<int>();
+
+			return Arb.From(
+				gen,
+				value => nativeArb
+					.Shrinker(value)
+					.Select(x => Math.Max(min, Math.Min(max, x)))
+					.Where(x => x != value)
+					.Distinct()
+			);
+		}
+
+		public static Arbitrary<uint> UInt(uint min = uint.MinValue, uint max = uint.MaxValue) {
+			if (max < min) {
+				throw new ArgumentOutOfRangeException(nameof(min));
+			}
+
+			var gen = Gen.Sized(size => {
+					ulong low = min;
+					ulong high = max;
+
+					high = Math.Min(high, (ulong)size * high / 100UL);
+
+					return Gen
+						.Choose(((uint)low).BitsToInt(), ((uint)high).BitsToInt())
+						.Select(v => v.BitsToUInt());
+				}
+			);
+
+			var nativeArb = ArbFor<uint>();
+
+			return Arb.From(
+				gen,
+				value => nativeArb
+					.Shrinker(value)
+					.Select(x => Math.Max(min, Math.Min(max, x)))
+					.Where(x => x != value)
+					.Distinct()
+			);
+		}
 
 		public static Arbitrary<long> Long() => ArbFor<long>();
 
@@ -269,11 +378,11 @@ namespace DitzyExtensions.Testing.FsCheck {
 #else
 			=>
 #endif
-			arb
-				.DistinctDictWith(secondArb)
-				.Select(dict => dict.Select(entry => (entry.Key, entry.Value)))
-				.Select(entries => entries.AsList())
-				.ToArbitrary();
+				arb
+					.DistinctDictWith(secondArb)
+					.Select(dict => dict.Select(entry => (entry.Key, entry.Value)))
+					.Select(entries => entries.AsList())
+					.ToArbitrary();
 
 		public static Arbitrary<Maybe<T>> ToMaybeArb<T>(this Arbitrary<T> arb, bool includeNulls = false) =>
 			Arbs.MaybeArb(arb.Generator, includeNulls);
