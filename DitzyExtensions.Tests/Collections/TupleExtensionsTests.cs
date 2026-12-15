@@ -738,8 +738,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachFirst_2() => FCU.ForAll(
 			Arbs.Int().Choose2().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.a).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.a).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachFirst(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -749,8 +749,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachFirst_3() => FCU.ForAll(
 			Arbs.Int().Choose3().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.a).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.a).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachFirst(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -760,8 +760,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachFirst_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.a).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.a).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachFirst(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -771,8 +771,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachSecond_2() => FCU.ForAll(
 			Arbs.Int().Choose2().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.b).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.b).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachSecond(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -782,8 +782,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachSecond_3() => FCU.ForAll(
 			Arbs.Int().Choose3().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.b).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.b).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachSecond(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -793,8 +793,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachSecond_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.b).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.b).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachSecond(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -804,8 +804,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachThird_3() => FCU.ForAll(
 			Arbs.Int().Choose3().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.c).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.c).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachThird(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -815,8 +815,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachThird_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.c).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.c).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachThird(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -826,8 +826,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachFourth_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(pair => pair.d).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(pair => pair.d).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachFourth(x => actualSum += x).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -841,8 +841,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachFirst_Index_2() => FCU.ForAll(
 			Arbs.Int().Choose2().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.a + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.a + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachFirst((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -852,8 +852,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachFirst_Index_3() => FCU.ForAll(
 			Arbs.Int().Choose3().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.a + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.a + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachFirst((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -863,8 +863,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachFirst_Index_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.a + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.a + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachFirst((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -874,8 +874,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachSecond_Index_2() => FCU.ForAll(
 			Arbs.Int().Choose2().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.b + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.b + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachSecond((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -885,8 +885,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachSecond_Index_3() => FCU.ForAll(
 			Arbs.Int().Choose3().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.b + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.b + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachSecond((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -896,8 +896,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachSecond_Index_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.b + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.b + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachSecond((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -907,8 +907,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachThird_Index_3() => FCU.ForAll(
 			Arbs.Int().Choose3().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.c + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.c + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachThird((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -918,8 +918,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachThird_Index_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.c + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.c + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachThird((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -929,8 +929,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachFourth_Index_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((pair, i) => pair.d + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((pair, i) => pair.d + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachFourth((x, i) => actualSum += x + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -944,8 +944,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachEntry_2() => FCU.ForAll(
 			Arbs.Int().Choose2().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(t => t.a + t.b).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(t => t.a + t.b).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachEntry((a, b) => actualSum += a + b).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -955,8 +955,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachEntries_3() => FCU.ForAll(
 			Arbs.Int().Choose3().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(t => t.a + t.b + t.c).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(t => t.a + t.b + t.c).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachEntry((a, b, c) => actualSum += a + b + c).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -966,8 +966,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachEntries_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select(t => t.a + t.b + t.c + t.d).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select(t => t.a + t.b + t.c + t.d).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachEntry((a, b, c, d) => actualSum += a + b + c + d).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -977,8 +977,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachEntries_Index_2() => FCU.ForAll(
 			Arbs.Int().Choose2().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((t, i) => t.a + t.b + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((t, i) => t.a + t.b + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachEntry((a, b, i) => actualSum += a + b + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -988,8 +988,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachEntries_Index_3() => FCU.ForAll(
 			Arbs.Int().Choose3().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((t, i) => t.a + t.b + t.c + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((t, i) => t.a + t.b + t.c + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachEntry((a, b, c, i) => actualSum += a + b + c + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
@@ -999,8 +999,8 @@ namespace DitzyExtensions.Tests.Collections {
 		public Property ForEachEntries_Index_4() => FCU.ForAll(
 			Arbs.Int().Choose4().ListOf(),
 			ls => {
-				var expectedSum = ls.Select((t, i) => t.a + t.b + t.c + t.d + i).Sum() + 7f;
-				var actualSum = 7f;
+				var expectedSum = ls.Select((t, i) => t.a + t.b + t.c + t.d + i).Sum() + 7;
+				var actualSum = 7;
 				ls.ForEachEntry((a, b, c, d, i) => actualSum += a + b + c + d + i).Should().BeEquivalentTo(ls);
 				actualSum.Should().Be(expectedSum);
 			}
