@@ -18,6 +18,21 @@ namespace DitzyExtensions {
 	public static class AsyncExtensions {
 		#region then
 
+		public static async Task Then(this Task task, Action onSuccess) {
+			await task;
+			onSuccess();
+		}
+
+		public static async Task<T> Then<T>(this Task task, Func<T> onSuccess) {
+			await task;
+			return onSuccess();
+		}
+
+		public static async Task<T> Then<T>(this Task task, Func<Task<T>> onSuccess) {
+			await task;
+			return await onSuccess();
+		}
+
 		public static async Task<T> Then<T>(this Task<T> task, Action onSuccess) {
 			var value = await task;
 			onSuccess();
