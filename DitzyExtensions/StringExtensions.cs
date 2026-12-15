@@ -11,6 +11,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
+using DitzyExtensions.Collection;
 using DitzyExtensions.Functional;
 
 namespace DitzyExtensions {
@@ -27,7 +29,7 @@ namespace DitzyExtensions {
 
 		public static bool IsBlank(this string str) => string.IsNullOrWhiteSpace(str);
 
-		public static bool IsNotBlank(this string str) => !str.IsEmpty();
+		public static bool IsNotBlank(this string str) => !str.IsBlank();
 
 #if NET6_0_OR_GREATER
 		public static string Join(this IEnumerable<string> source, string? separator) =>
@@ -57,24 +59,28 @@ namespace DitzyExtensions {
 #endif
 			string.Join(separator, source.Select(transform));
 
-		public static string Indent(this string str, int level, int indentSize = 4, string indentChar = " ") =>
-			indentChar
-				.Repeat(indentSize)
-				.Join(null)
-				.Repeat(level)
-				.Join(null)
-			+ str;
+		public static string Indent(this string str, int level, int indentSize = 4, string indentString = " ") =>
+			new StringBuilder()
+				.Append(
+					indentString
+						.Repeat(indentSize)
+						.Join(null)
+						.Repeat(level)
+						.Join(null)
+				)
+				.Append(str)
+				.ToString();
 
 		public static string IndentLines(
 			this string str,
 			int level,
 			int indentSize = 4,
-			string indentChar = " ",
-			string newlineChar = "\n"
+			string indentString = " ",
+			string newlineString = "\n"
 		) =>
 			str
-				.Split(newlineChar.ToCharArray())
-				.Select(line => line.Indent(level, indentSize, indentChar))
-				.Join(newlineChar);
+				.Split(new string[]{newlineString}, StringSplitOptions.None)
+				.Select(line => line.Indent(level, indentSize, indentString))
+				.Join(newlineString);
 	}
 }
