@@ -44,6 +44,29 @@ namespace DitzyExtensions.Collection {
 				.Select(result => result.Item2);
 
 #if N48_S2
+		public static IEnumerable<T> WhereNotNull<T>(this IEnumerable<T> source) where T : class =>
+#else
+		public static IEnumerable<T> WhereNotNull<T>(this IEnumerable<T?> source) where T : class =>
+#endif
+			source.OfType<T>();
+
+		public static IEnumerable<T> WhereNotNull<T>(this IEnumerable<T?> source) where T : struct =>
+			source.Where(value => value.HasValue).Select(value => value.GetValueOrDefault());
+
+		public static IEnumerable<T> WhereNull<T>(this IEnumerable<T> source) =>
+			source.Where(value => ReferenceEquals(value, null));
+
+		public static IEnumerable<T> WhereContainedIn<T>(this IEnumerable<T> source, ICollection<T> collection) {
+			if (collection is null) throw new ArgumentNullException(nameof(collection));
+			return source.Where(collection.Contains);
+		}
+
+		public static IEnumerable<T> WhereNotContainedIn<T>(this IEnumerable<T> source, ICollection<T> collection) {
+			if (collection is null) throw new ArgumentNullException(nameof(collection));
+			return source.Where(value => !collection.Contains(value));
+		}
+
+#if N48_S2
 		public static IList<T> AsList<T>(this IEnumerable<T> source) =>
 			source.ToList().AsReadOnly();
 #else

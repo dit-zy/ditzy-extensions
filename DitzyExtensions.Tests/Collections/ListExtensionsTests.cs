@@ -17,6 +17,7 @@ using FluentAssertions;
 using FsCheck;
 using FsCheck.Xunit;
 using JetBrains.Annotations;
+using Xunit;
 using Xunit.Abstractions;
 using FCU = DitzyExtensions.Testing.FsCheck.FsCheckUtils;
 using TupleExtensions = DitzyExtensions.Collection.TupleExtensions;
@@ -95,6 +96,35 @@ namespace DitzyExtensions.Tests.Collections {
 					.BeEquivalentTo(expected);
 			}
 		);
+
+		[Fact]
+		public void FilterNullsFromReferenceAndValueTypes() {
+#if N48_S2
+			string[] words = { null, "a", null, "b" };
+#else
+			string?[] words = { null, "a", null, "b" };
+#endif
+			IEnumerable<string> present = words.WhereNotNull();
+			Assert.Equal(new[] { "a", "b" }, present);
+			Assert.Equal(new[] { words[0], words[2] }, words.WhereNull());
+
+			int?[] numbers = { 0, null, 1, 0 };
+			IEnumerable<int> values = numbers.WhereNotNull();
+			Assert.Equal(new[] { 0, 1, 0 }, values);
+			Assert.Equal(new int?[] { null }, numbers.WhereNull());
+		}
+
+		[Fact]
+		public void FilterMembershipPreservesOrderDuplicatesAndCollectionComparer() {
+			var source = new[] { "a", "B", "a", "c", "B" };
+			var allowed = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "A" };
+			var included = source.WhereContainedIn(allowed);
+			var excluded = source.WhereNotContainedIn(allowed);
+
+			allowed.Add("C");
+			Assert.Equal(new[] { "a", "a", "c" }, included);
+			Assert.Equal(new[] { "B", "B" }, excluded);
+		}
 
 		[Property]
 		public Property AsList() => FCU.ForAll(
